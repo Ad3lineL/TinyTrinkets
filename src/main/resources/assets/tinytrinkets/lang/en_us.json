@@ -1,5 +1,4 @@
 {
-  "itemGroup.tinytrinkets": "Example Mod Tab",
-  "block.tinytrinkets.example_block": "Example Block",
-  "item.tinytrinkets.example_item": "Example Item"
+  "itemGroup.tinytrinkets": "Trinkets",
+  "block.tinytrinkets.amethyst_geode": "Amethyst Geode"
 }

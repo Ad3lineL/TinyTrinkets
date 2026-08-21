@@ -1,5 +1,8 @@
 package com.addyberry.tinytrinkets;
 
+import com.addyberry.tinytrinkets.core.registry.TTBlocks;
+import com.addyberry.tinytrinkets.core.registry.TTCreativeModeTabs;
+import com.addyberry.tinytrinkets.core.registry.TTItems;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -46,10 +49,9 @@ public class TinyTrinkets {
 
         NeoForge.EVENT_BUS.register(this);
 
-        //BLOCKS.register(modEventBus);
-        //ITEMS.register(modEventBus);
-        //CREATIVE_MODE_TABS.register(modEventBus);
-
+        TTBlocks.register(modEventBus);
+        TTItems.register(modEventBus);
+        TTCreativeModeTabs.register(modEventBus);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

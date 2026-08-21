@@ -1,0 +1,7 @@
+{
+	"parent": "tinytrinkets:block/parents/geode_up",
+	"textures": {
+		"shell": "tinytrinkets:block/geode_shell",
+		"inside": "tinytrinkets:block/amethyst_geode",
+	}
+}
