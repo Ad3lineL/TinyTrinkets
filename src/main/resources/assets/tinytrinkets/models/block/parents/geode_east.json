@@ -1,5 +1,5 @@
 {
-  	"parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_all",
 	"textures": {
 		"0": "#shell",
 		"1": "#inside",

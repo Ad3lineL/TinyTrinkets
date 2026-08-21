@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "shape=full": {
+      "model": "tinytrinkets:block/geode"
+    },
+    "shape=up": {
+      "model": "tinytrinkets:block/amethyst_geode_up"
+    },
+    "shape=down": {
+      "model": "tinytrinkets:block/amethyst_geode_down"
+    },
+    "shape=north": {
+      "model": "tinytrinkets:block/amethyst_geode_north"
+    },
+    "shape=south": {
+      "model": "tinytrinkets:block/amethyst_geode_south"
+    },
+    "shape=east": {
+      "model": "tinytrinkets:block/amethyst_geode_east"
+    },
+    "shape=west": {
+      "model": "tinytrinkets:block/amethyst_geode_west"
+    }
+  }
+}

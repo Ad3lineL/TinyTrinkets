@@ -1,19 +1,19 @@
-package com.addyberry.tinytrinkets.common.blockstateproperties;
+package com.addyberry.tinytrinkets.common.block;
 
 import net.minecraft.util.StringRepresentable;
 
 public enum GeodeShape implements StringRepresentable {
     FULL("full"),
-    UP("UP"),
-    DOWN("DOWN"),
-    NORTH("NORTH"),
-    SOUTH("SOUTH"),
-    EAST("EAST"),
-    WEST("WEST");
+    UP("up"),
+    DOWN("down"),
+    NORTH("north"),
+    SOUTH("south"),
+    EAST("east"),
+    WEST("west");
 
     private final String name;
 
-    GeodeShape(String name) {
+    private GeodeShape(String name) {
         this.name = name;
     }
 

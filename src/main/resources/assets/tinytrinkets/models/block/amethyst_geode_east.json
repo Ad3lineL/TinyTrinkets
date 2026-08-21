@@ -2,6 +2,6 @@
 	"parent": "tinytrinkets:block/parents/geode_east",
 	"textures": {
 		"shell": "tinytrinkets:block/geode_shell",
-		"inside": "tinytrinkets:block/amethyst_geode",
+		"inside": "tinytrinkets:block/amethyst_geode"
 	}
 }

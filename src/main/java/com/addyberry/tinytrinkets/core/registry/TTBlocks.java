@@ -1,7 +1,7 @@
 package com.addyberry.tinytrinkets.core.registry;
 
 import com.addyberry.tinytrinkets.TinyTrinkets;
-import com.addyberry.tinytrinkets.common.block.GeodeBlock;
+import com.addyberry.tinytrinkets.common.block.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -9,6 +9,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.function.Supplier;
 
 public class TTBlocks {
