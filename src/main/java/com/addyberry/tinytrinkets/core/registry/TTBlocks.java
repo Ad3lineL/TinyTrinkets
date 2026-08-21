@@ -17,7 +17,7 @@ public class TTBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(TinyTrinkets.MODID);
     public static final DeferredRegister.Items BLOCK_ITEMS = DeferredRegister.createItems(TinyTrinkets.MODID);
 
-    public static final DeferredBlock<Block> AMETHYST_GEODE = registerBlock("amethyst_geode", () -> new GeodeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_BASALT)));
+    public static final DeferredBlock<Block> AMETHYST_GEODE = registerBlock("amethyst_geode", () -> new GeodeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_BASALT).noOcclusion()));
 
 
 

@@ -4,6 +4,8 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
@@ -27,8 +29,8 @@ public class GeodeBlock extends Block implements SimpleWaterloggedBlock {
     protected static final VoxelShape AABB_UP = Block.box(0.0D, 8.0D, 0.0D, 16.0D, 16.0D, 16.0D);
     protected static final VoxelShape AABB_DOWN = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 8.0D, 16.0D);
     protected static final VoxelShape AABB_NORTH = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 16.0D, 8.0D);
-    protected static final VoxelShape AABB_SOUTH = Block.box(0.0D, 0.0D, 8.0D, 16.0D, 16.0D, 16.0D);
     protected static final VoxelShape AABB_EAST = Block.box(8.0D, 0.0D, 0.0D, 16.0D, 16.0D, 16.0D);
+    protected static final VoxelShape AABB_SOUTH = Block.box(0.0D, 0.0D, 8.0D, 16.0D, 16.0D, 16.0D);
     protected static final VoxelShape AABB_WEST = Block.box(0.0D, 0.0D, 0.0D, 8.0D, 16.0D, 16.0D);
 
     public GeodeBlock(Properties properties) {
@@ -59,6 +61,65 @@ public class GeodeBlock extends Block implements SimpleWaterloggedBlock {
             default -> Shapes.block();
         };
     }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockPos blockpos = context.getClickedPos();
+        BlockState blockstate = context.getLevel().getBlockState(blockpos);
+        BlockState state = this.defaultBlockState();
+
+        Direction direction = context.getClickedFace().getOpposite();
+        if (blockstate.is(this)) {
+            return this.defaultBlockState();
+        } else {
+            return switch (direction) {
+                case DOWN -> state.setValue(SHAPE, GeodeShape.DOWN);
+                case UP -> state.setValue(SHAPE, GeodeShape.UP);
+                case NORTH -> state.setValue(SHAPE, GeodeShape.NORTH);
+                case SOUTH -> state.setValue(SHAPE, GeodeShape.SOUTH);
+                case WEST -> state.setValue(SHAPE, GeodeShape.WEST);
+                case EAST -> state.setValue(SHAPE, GeodeShape.EAST);
+            };
+
+        }
+    }
+
+    @Override
+    protected boolean canBeReplaced(BlockState state, BlockPlaceContext useContext) {
+        ItemStack itemstack = useContext.getItemInHand();
+        GeodeShape shape = state.getValue(SHAPE);
+
+        if (shape == GeodeShape.FULL || !itemstack.is(this.asItem())) {
+            return false;
+        } else if (useContext.replacingClickedOnBlock()) {
+            boolean flagX = useContext.getClickLocation().x - (double)useContext.getClickedPos().getX() > 0.5;
+            boolean flagY = useContext.getClickLocation().y - (double)useContext.getClickedPos().getY() > 0.5;
+            boolean flagZ = useContext.getClickLocation().z - (double)useContext.getClickedPos().getZ() > 0.5;
+
+            Direction direction = useContext.getClickedFace();
+            if (shape == GeodeShape.EAST || shape == GeodeShape.WEST) {
+                return shape == GeodeShape.WEST
+                        ? direction == Direction.EAST || flagX && direction.getAxis() != Direction.Axis.X
+                        : direction == Direction.WEST || !flagX && direction.getAxis() != Direction.Axis.X;
+
+            } else if (shape == GeodeShape.UP || shape == GeodeShape.DOWN) {
+                return shape == GeodeShape.DOWN
+                        ? direction == Direction.UP || flagY && direction.getAxis() != Direction.Axis.Y
+                        : direction == Direction.DOWN || !flagY && direction.getAxis() != Direction.Axis.Y;
+                
+            } else if (shape == GeodeShape.NORTH || shape == GeodeShape.SOUTH) {
+                return shape == GeodeShape.SOUTH
+                        ? direction == Direction.NORTH || !flagZ && direction.getAxis() != Direction.Axis.Z
+                        : direction == Direction.SOUTH || flagZ && direction.getAxis() != Direction.Axis.Z;
+            } else {
+                return true;
+            }
+        } else {
+            return true;
+        }
+    }
+
+
 
     //all the waterlogging stuff
     protected FluidState getFluidState(BlockState state) {

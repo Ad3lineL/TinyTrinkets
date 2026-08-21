@@ -7,8 +7,8 @@ public enum GeodeShape implements StringRepresentable {
     UP("up"),
     DOWN("down"),
     NORTH("north"),
-    SOUTH("south"),
     EAST("east"),
+    SOUTH("south"),
     WEST("west");
 
     private final String name;
