@@ -3,10 +3,14 @@ package com.addyberry.tinytrinkets.common.block;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
@@ -106,7 +110,7 @@ public class GeodeBlock extends Block implements SimpleWaterloggedBlock {
                 return shape == GeodeShape.DOWN
                         ? direction == Direction.UP || flagY && direction.getAxis() != Direction.Axis.Y
                         : direction == Direction.DOWN || !flagY && direction.getAxis() != Direction.Axis.Y;
-                
+
             } else if (shape == GeodeShape.NORTH || shape == GeodeShape.SOUTH) {
                 return shape == GeodeShape.SOUTH
                         ? direction == Direction.NORTH || !flagZ && direction.getAxis() != Direction.Axis.Z
@@ -119,7 +123,24 @@ public class GeodeBlock extends Block implements SimpleWaterloggedBlock {
         }
     }
 
-
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        super.animateTick(state, level, pos, random);
+        if (random.nextInt(20) == 0) {
+            if (state.getValue(SHAPE) != GeodeShape.FULL) {
+                level.playLocalSound(
+                        (double)pos.getX() + 0.5,
+                        (double)pos.getY() + 0.5,
+                        (double)pos.getZ() + 0.5,
+                        SoundEvents.AMETHYST_BLOCK_CHIME,
+                        SoundSource.BLOCKS,
+                        random.nextFloat() + 0.5F,
+                        random.nextFloat() * 0.4F + 0.7F,
+                        true
+                );
+            }
+        }
+    }
 
     //all the waterlogging stuff
     protected FluidState getFluidState(BlockState state) {
