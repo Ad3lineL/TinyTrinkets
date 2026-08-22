@@ -28,6 +28,7 @@ public class TTCreativeModeTabs {
             .icon(() -> TTBlocks.AMETHYST_GEODE.asItem().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(TTBlocks.AMETHYST_GEODE.get());
+                output.accept(TTBlocks.SUNDIAL.get());
             }).build());
 
     public static void register(IEventBus eventBus) {

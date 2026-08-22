@@ -1,5 +1,6 @@
 package com.addyberry.tinytrinkets;
 
+import com.addyberry.tinytrinkets.core.registry.TTBlockEntities;
 import com.addyberry.tinytrinkets.core.registry.TTBlocks;
 import com.addyberry.tinytrinkets.core.registry.TTCreativeModeTabs;
 import com.addyberry.tinytrinkets.core.registry.TTItems;
@@ -51,6 +52,7 @@ public class TinyTrinkets {
 
         TTBlocks.register(modEventBus);
         TTItems.register(modEventBus);
+        TTBlockEntities.register(modEventBus);
         TTCreativeModeTabs.register(modEventBus);
     }
 
