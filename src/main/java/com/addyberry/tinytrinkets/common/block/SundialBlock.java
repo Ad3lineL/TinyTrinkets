@@ -81,17 +81,18 @@ public class SundialBlock extends BaseEntityBlock implements SimpleWaterloggedBl
     }
 
     private static void updateSignalStrength(BlockState state, Level level, BlockPos pos) {
-        int i = 15 - (level.getBrightness(LightLayer.SKY, pos) - level.getSkyDarken());
+        int i = (level.getBrightness(LightLayer.SKY, pos) - level.getSkyDarken());
         float f = level.getSunAngle(1.0F);
             if (i > 0) {
             float f1 = f < (float) Math.PI ? 0.0F : (float) (Math.PI * 2);
             f += (f1 - f) * 0.2F;
             i = Math.round((float)i * Mth.cos(f));
         }
-
+        i = 15 - i;
         i = Mth.clamp(i, 0, 15);
+        if (i == 15) {i = 0;}
         if (state.getValue(POWER) != i) {
-            level.setBlock(pos, state.setValue(POWER, Integer.valueOf(i)), 3);
+            level.setBlock(pos, state.setValue(POWER, i), 3);
         }
     }
 
