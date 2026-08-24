@@ -29,6 +29,8 @@ public class TTCreativeModeTabs {
             .displayItems((parameters, output) -> {
                 output.accept(TTBlocks.AMETHYST_GEODE.get());
                 output.accept(TTBlocks.SUNDIAL.get());
+                output.accept(TTBlocks.UNUSUAL_CAKE.get());
+                output.accept(TTBlocks.UNUSUAL_CHERRY.get());
             }).build());
 
     public static void register(IEventBus eventBus) {

@@ -72,7 +72,11 @@ public class SundialBlock extends BaseEntityBlock implements SimpleWaterloggedBl
 
     @Override
     protected int getSignal(BlockState blockState, BlockGetter blockAccess, BlockPos pos, Direction side) {
-        return blockState.getValue(POWER);
+        if (side.getAxis() == Direction.Axis.Z) {
+            return 0;
+        } else {
+            return blockState.getValue(POWER);
+        }
     }
 
     @Override
@@ -81,6 +85,7 @@ public class SundialBlock extends BaseEntityBlock implements SimpleWaterloggedBl
     }
 
     private static void updateSignalStrength(BlockState state, Level level, BlockPos pos) {
+        /*
         int i = (level.getBrightness(LightLayer.SKY, pos) - level.getSkyDarken());
         float f = level.getSunAngle(1.0F);
             if (i > 0) {
@@ -91,8 +96,12 @@ public class SundialBlock extends BaseEntityBlock implements SimpleWaterloggedBl
         i = 15 - i;
         i = Mth.clamp(i, 0, 15);
         if (i == 15) {i = 0;}
+        */
+        int i = 0;
+        level.getGameTime()
+
         if (state.getValue(POWER) != i) {
-            level.setBlock(pos, state.setValue(POWER, i), 3);
+            level.setBlock(pos, state.setValue(POWER, level.isRaining() ? 0 : i), 3);
         }
     }
 
@@ -122,11 +131,11 @@ public class SundialBlock extends BaseEntityBlock implements SimpleWaterloggedBl
 
     static {
         BASE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 8.0D, 16.0D);
-        DIAL_1 = Block.box(7.0D, 8.0D, 7.0D, 9.0D, 12.0D, 9.0D);
-        DIAL_2 = Block.box(7.0D, 14.0D, 7.0D, 9.0D, 16.0D, 9.0D);
+        DIAL_1 = Block.box(6.0D, 8.0D, 6.0D, 10.0D, 10.0D, 10.0D);
+        DIAL_2 = Block.box(6.0D, 14.0D, 6.0D, 10.0D, 16.0D, 10.0D);
 
-        DIAL_3 = Block.box(7.0D, 8.0D, 9.0D, 9.0D, 16.0D, 11.0D);
-        DIAL_4 = Block.box(7.0D, 8.0D, 5.0D, 9.0D, 16.0D, 7.0D);
+        DIAL_3 = Block.box(6.0D, 8.0D, 10.0D, 10.0D, 16.0D, 12.0D);
+        DIAL_4 = Block.box(6.0D, 8.0D, 4.0D, 10.0D, 16.0D, 6.0D);
 
         CENTER_1 = Shapes.or(DIAL_1, DIAL_2);
         CENTER_2 = Shapes.or(CENTER_1, DIAL_3);

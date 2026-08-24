@@ -1,6 +1,10 @@
 {
   "itemGroup.tinytrinkets": "Tiny Trinkets",
   "block.tinytrinkets.amethyst_geode": "Amethyst Geode",
-  "block.tinytrinkets.sundial": "Sundial"
+  "block.tinytrinkets.sundial": "Sundial",
+  "block.tinytrinkets.unusual_cake": "Unusual Cake",
+  "block.tinytrinkets.unusual_cherry": "Raw Cherry"
+
+
 
 }

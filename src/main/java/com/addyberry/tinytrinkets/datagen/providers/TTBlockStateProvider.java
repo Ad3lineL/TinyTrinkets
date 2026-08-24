@@ -21,6 +21,8 @@ public class TTBlockStateProvider extends BlockStateProvider {
     protected void registerStatesAndModels() {
         this.simpleBlockItem(AMETHYST_GEODE.get(), this.models().getExistingFile(this.modLoc(ModelProvider.BLOCK_FOLDER + "/amethyst_geode_down")));
         this.simpleBlockWithItem(SUNDIAL.get(), this.models().getExistingFile(this.modLoc(ModelProvider.BLOCK_FOLDER + "/sundial")));
+        this.flatBlockItem(UNUSUAL_CAKE.get());
+        this.flatBlockItem(UNUSUAL_CHERRY.get());
     }
 
     public void flatBlockItem(Block block) {

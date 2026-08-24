@@ -2,6 +2,7 @@ package com.addyberry.tinytrinkets.datagen.providers;
 
 import com.addyberry.tinytrinkets.common.block.GeodeBlock;
 import com.addyberry.tinytrinkets.common.block.GeodeShape;
+import com.addyberry.tinytrinkets.common.block.UnusualCakeBlock;
 import com.addyberry.tinytrinkets.core.registry.TTBlocks;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.Holder;
@@ -37,6 +38,7 @@ public class TTLootTableProvider extends BlockLootSubProvider {
         for (Block block : this.getKnownBlocks()) {
             if (block instanceof GeodeBlock) {
                 add(block, createGeodeItemTable(block));
+            } else if (block instanceof UnusualCakeBlock){
             } else {
                 dropSelf(block);
             }

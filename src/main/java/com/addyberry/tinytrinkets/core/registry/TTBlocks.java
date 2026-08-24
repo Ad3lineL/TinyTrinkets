@@ -4,6 +4,7 @@ import com.addyberry.tinytrinkets.TinyTrinkets;
 import com.addyberry.tinytrinkets.common.block.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CakeBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -19,7 +20,8 @@ public class TTBlocks {
 
     public static final DeferredBlock<Block> AMETHYST_GEODE = registerBlock("amethyst_geode", () -> new GeodeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_BASALT).noOcclusion()));
     public static final DeferredBlock<Block> SUNDIAL = registerBlock("sundial", () -> new SundialBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONECUTTER).noOcclusion()));
-
+    public static final DeferredBlock<Block> UNUSUAL_CAKE = registerBlock("unusual_cake", () -> new UnusualCakeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE)));
+    public static final DeferredBlock<Block> UNUSUAL_CHERRY = registerBlock("unusual_cherry", () -> new UnusualCherryBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE)));
 
     public static <T extends Block> DeferredBlock<T> registerBlock(String name, final Supplier<T> supplier) {
         DeferredBlock<T> block = BLOCKS.register(name, supplier);

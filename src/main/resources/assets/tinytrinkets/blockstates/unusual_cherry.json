@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "tinytrinkets:block/unusual_cherry_0"
+    },
+    "age=1": {
+      "model": "tinytrinkets:block/unusual_cherry_1"
+    },
+    "age=2": {
+      "model": "tinytrinkets:block/unusual_cherry_2"
+    }
+  }
+}
