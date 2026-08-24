@@ -72,11 +72,14 @@ public class SundialBlock extends BaseEntityBlock implements SimpleWaterloggedBl
 
     @Override
     protected int getSignal(BlockState blockState, BlockGetter blockAccess, BlockPos pos, Direction side) {
-        if (side.getAxis() == Direction.Axis.Z) {
-            return 0;
-        } else {
+        boolean i = false;
+        if (blockAccess.getBlockEntity(pos) instanceof SundialBlockEntity Sundial) {
+            i = Sundial.direction;
+        }
+        if (side == Direction.WEST && i || side == Direction.EAST && !i) {
             return blockState.getValue(POWER);
         }
+        return 0;
     }
 
     @Override
@@ -85,23 +88,12 @@ public class SundialBlock extends BaseEntityBlock implements SimpleWaterloggedBl
     }
 
     private static void updateSignalStrength(BlockState state, Level level, BlockPos pos) {
-        /*
-        int i = (level.getBrightness(LightLayer.SKY, pos) - level.getSkyDarken());
-        float f = level.getSunAngle(1.0F);
-            if (i > 0) {
-            float f1 = f < (float) Math.PI ? 0.0F : (float) (Math.PI * 2);
-            f += (f1 - f) * 0.2F;
-            i = Math.round((float)i * Mth.cos(f));
-        }
-        i = 15 - i;
-        i = Mth.clamp(i, 0, 15);
-        if (i == 15) {i = 0;}
-        */
-        int i = 0;
-        level.getGameTime()
+    //thank you vector and tazer for spending an hour of your lives "helping" me with this
+        int u = (int) ((int) 15F*Math.sin(level.getSunAngle(1F)));
+        u = level.isDay() ? Math.abs(u) : 0;
 
-        if (state.getValue(POWER) != i) {
-            level.setBlock(pos, state.setValue(POWER, level.isRaining() ? 0 : i), 3);
+        if (state.getValue(POWER) != u) {
+            level.setBlock(pos, state.setValue(POWER, level.isRaining() ? 0 : u), 11);
         }
     }
 
@@ -120,8 +112,10 @@ public class SundialBlock extends BaseEntityBlock implements SimpleWaterloggedBl
 
     private static void tickEntity(Level level, BlockPos pos, BlockState state, SundialBlockEntity blockEntity) {
         if (level.getGameTime() % 20L == 0L) {
-            updateSignalStrength(state, level, pos);
+
         }
+        blockEntity.direction = (((level.getTimeOfDay(1)*24000) - 12000) < 0);
+        updateSignalStrength(state, level, pos);
     }
 
     @Override
