@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.*;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -120,6 +121,34 @@ public class GeodeBlock extends Block implements SimpleWaterloggedBlock {
             }
         } else {
             return true;
+        }
+    }
+
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        super.playerWillDestroy(level, pos, state, player);
+        Direction direction = player.getNearestViewDirection();
+        if (!player.isCreative() && state.getValue(SHAPE) == GeodeShape.FULL) {
+            switch (direction) {
+                case UP -> state = state.setValue(SHAPE, GeodeShape.UP);
+                case EAST -> state = state.setValue(SHAPE, GeodeShape.EAST);
+                case WEST -> state = state.setValue(SHAPE, GeodeShape.WEST);
+                case NORTH -> state = state.setValue(SHAPE, GeodeShape.NORTH);
+                case SOUTH -> state = state.setValue(SHAPE, GeodeShape.SOUTH);
+                case DOWN -> state = state.setValue(SHAPE, GeodeShape.DOWN);
+            }
+        } else {
+            state = state.setValue(SHAPE, GeodeShape.FULL);
+        }
+        return state;
+    }
+
+
+    @Override
+    public void destroy(LevelAccessor level, BlockPos pos, BlockState state) {
+        if (!state.is(this)) return;
+        if (state.getValue(SHAPE) != GeodeShape.FULL) {
+            level.setBlock(pos, state, 3);
         }
     }
 

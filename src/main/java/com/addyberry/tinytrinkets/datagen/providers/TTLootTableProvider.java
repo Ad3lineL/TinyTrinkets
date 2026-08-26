@@ -36,15 +36,17 @@ public class TTLootTableProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         for (Block block : this.getKnownBlocks()) {
-            if (block instanceof GeodeBlock) {
+            /*if (block instanceof GeodeBlock) {
                 add(block, createGeodeItemTable(block));
-            } else if (block instanceof UnusualCakeBlock){
+            } else */if (block instanceof UnusualCakeBlock){
+                dropSelf(block);
             } else {
                 dropSelf(block);
             }
         }
     }
 
+    /*
     protected LootTable.Builder createGeodeItemTable(Block block) {
         return LootTable.lootTable()
                 .withPool(
@@ -65,4 +67,5 @@ public class TTLootTableProvider extends BlockLootSubProvider {
                                 )
                 );
     }
+    */
 }
