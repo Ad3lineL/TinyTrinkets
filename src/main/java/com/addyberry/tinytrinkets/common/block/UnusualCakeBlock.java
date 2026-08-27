@@ -28,7 +28,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class UnusualCakeBlock extends Block {
-    public static final MapCodec<CakeBlock> CODEC = simpleCodec(CakeBlock::new);
     public static final IntegerProperty BITES = BlockStateProperties.BITES;
     protected static final VoxelShape[] SHAPE_BY_BITE = new VoxelShape[]{
             Block.box(1.0, 0.0, 1.0, 15.0, 8.0, 15.0),
@@ -42,7 +41,7 @@ public class UnusualCakeBlock extends Block {
 
     @Override
     public MapCodec<CakeBlock> codec() {
-        return CODEC;
+        return simpleCodec(CakeBlock::new);
     }
 
     public UnusualCakeBlock(Properties properties) {

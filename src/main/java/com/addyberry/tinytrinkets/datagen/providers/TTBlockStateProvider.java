@@ -23,6 +23,9 @@ public class TTBlockStateProvider extends BlockStateProvider {
         this.simpleBlockWithItem(SUNDIAL.get(), this.models().getExistingFile(this.modLoc(ModelProvider.BLOCK_FOLDER + "/sundial")));
         this.flatBlockItem(UNUSUAL_CAKE.get());
         this.flatBlockItem(UNUSUAL_CHERRY.get());
+        this.horizontalBlock(BRAIN_IN_A_JAR.get(), this.models().getExistingFile(this.modLoc(ModelProvider.BLOCK_FOLDER + "/brain_in_a_jar")));
+        this.flatBlockItem(BRAIN_IN_A_JAR.get());
+
     }
 
     public void flatBlockItem(Block block) {

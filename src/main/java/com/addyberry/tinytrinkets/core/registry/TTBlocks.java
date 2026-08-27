@@ -22,6 +22,7 @@ public class TTBlocks {
     public static final DeferredBlock<Block> SUNDIAL = registerBlock("sundial", () -> new SundialBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONECUTTER).noOcclusion()));
     public static final DeferredBlock<Block> UNUSUAL_CAKE = registerBlock("unusual_cake", () -> new UnusualCakeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE)));
     public static final DeferredBlock<Block> UNUSUAL_CHERRY = registerBlock("unusual_cherry", () -> new UnusualCherryBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE)));
+    public static final DeferredBlock<Block> BRAIN_IN_A_JAR = registerBlock("brain_in_a_jar", () -> new BrainBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)));
 
     public static <T extends Block> DeferredBlock<T> registerBlock(String name, final Supplier<T> supplier) {
         DeferredBlock<T> block = BLOCKS.register(name, supplier);

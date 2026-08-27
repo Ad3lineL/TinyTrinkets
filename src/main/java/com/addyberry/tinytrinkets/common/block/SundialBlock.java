@@ -118,6 +118,8 @@ public class SundialBlock extends BaseEntityBlock implements SimpleWaterloggedBl
         updateSignalStrength(state, level, pos);
     }
 
+
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(WATERLOGGED, POWER);

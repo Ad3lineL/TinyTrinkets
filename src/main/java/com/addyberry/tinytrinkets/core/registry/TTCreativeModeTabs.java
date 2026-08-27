@@ -19,6 +19,9 @@ public class TTCreativeModeTabs {
     public static void addCreative(BuildCreativeModeTabContentsEvent event) {
         if(event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(TTBlocks.AMETHYST_GEODE);
+        } else if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
+            event.accept(TTBlocks.SUNDIAL);
+            event.accept(TTBlocks.BRAIN_IN_A_JAR);
         }
     }
 
@@ -31,6 +34,7 @@ public class TTCreativeModeTabs {
                 output.accept(TTBlocks.SUNDIAL.get());
                 output.accept(TTBlocks.UNUSUAL_CAKE.get());
                 output.accept(TTBlocks.UNUSUAL_CHERRY.get());
+                output.accept(TTBlocks.BRAIN_IN_A_JAR.get());
             }).build());
 
     public static void register(IEventBus eventBus) {
