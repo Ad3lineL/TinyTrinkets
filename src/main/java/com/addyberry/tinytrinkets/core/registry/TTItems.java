@@ -1,7 +1,12 @@
 package com.addyberry.tinytrinkets.core.registry;
 
 import com.addyberry.tinytrinkets.TinyTrinkets;
+import com.addyberry.tinytrinkets.common.item.StrawHatItem;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.component.Unbreakable;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -13,7 +18,12 @@ public class TTItems {
 
 
 
-
+    public static final DeferredItem<Item> STRAW_HAT = registerItem("straw_hat",
+            () -> new StrawHatItem(TTArmorMaterials.STRAW_HAT, ArmorItem.Type.HELMET, new Item.Properties()
+            .durability(ArmorItem.Type.HELMET.getDurability(10))
+            .rarity(Rarity.UNCOMMON)
+            .component(DataComponents.UNBREAKABLE, new Unbreakable(false)
+            )));
 
     public static <T extends Item> DeferredItem<T> registerItem(String name, final Supplier<T> supplier) {
         DeferredItem<T> item = ITEMS.register(name, supplier);

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=east,powered=false": {
+      "model": "tinytrinkets:block/brain_in_a_jar"
+    },
+    "facing=east,powered=true": {
+      "model": "tinytrinkets:block/brain_in_a_jar_powered"
+    },
+    "facing=north,powered=false": {
+      "model": "tinytrinkets:block/brain_in_a_jar"
+    },
+    "facing=north,powered=true": {
+      "model": "tinytrinkets:block/brain_in_a_jar_powered"
+    },
+    "facing=south,powered=false": {
+      "model": "tinytrinkets:block/brain_in_a_jar"
+    },
+    "facing=south,powered=true": {
+      "model": "tinytrinkets:block/brain_in_a_jar_powered"
+    },
+    "facing=west,powered=false": {
+      "model": "tinytrinkets:block/brain_in_a_jar"
+    },
+    "facing=west,powered=true": {
+      "model": "tinytrinkets:block/brain_in_a_jar_powered"
+    }
+  }
+}

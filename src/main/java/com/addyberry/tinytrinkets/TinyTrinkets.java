@@ -1,9 +1,7 @@
 package com.addyberry.tinytrinkets;
 
-import com.addyberry.tinytrinkets.core.registry.TTBlockEntities;
-import com.addyberry.tinytrinkets.core.registry.TTBlocks;
-import com.addyberry.tinytrinkets.core.registry.TTCreativeModeTabs;
-import com.addyberry.tinytrinkets.core.registry.TTItems;
+import com.addyberry.tinytrinkets.core.registry.*;
+import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -50,6 +48,7 @@ public class TinyTrinkets {
 
         NeoForge.EVENT_BUS.register(this);
 
+        TTArmorMaterials.register(modEventBus);
         TTBlocks.register(modEventBus);
         TTItems.register(modEventBus);
         TTBlockEntities.register(modEventBus);
@@ -64,4 +63,7 @@ public class TinyTrinkets {
     public void onServerStarting(ServerStartingEvent event) {
     }
 
+    public static ResourceLocation location(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
+    }
 }

@@ -3,6 +3,7 @@ package com.addyberry.tinytrinkets.datagen;
 import com.addyberry.tinytrinkets.TinyTrinkets;
 import com.addyberry.tinytrinkets.datagen.providers.TTBlockStateProvider;
 import com.addyberry.tinytrinkets.datagen.providers.TTBlockTagProvider;
+import com.addyberry.tinytrinkets.datagen.providers.TTItemModelProvider;
 import com.addyberry.tinytrinkets.datagen.providers.TTLootTableProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
@@ -33,6 +34,7 @@ public class TTDatagen {
         generator.addProvider(true, blockTags);
 
         generator.addProvider(event.includeClient(), new TTBlockStateProvider(output, existingFileHelper));
+        generator.addProvider(event.includeClient(), new TTItemModelProvider(output, existingFileHelper));
 
     }
 }

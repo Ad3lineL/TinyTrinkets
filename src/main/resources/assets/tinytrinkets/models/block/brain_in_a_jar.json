@@ -1,24 +1,160 @@
 {
-	"format_version": "1.21.11",
-	"credit": "Made with Blockbench",
-	"parent": "minecraft:block/cube_all",
+  "loader": "neoforge:composite",
+  "parent": "block/block",
 	"textures": {
 		"0": "tinytrinkets:block/brain_jar",
+		"1": "tinytrinkets:block/brain_jar_inside",
 		"particle": "tinytrinkets:block/brain_jar"
 	},
-	"elements": [
+	  "children": {
+	
+	    "lid": {
+      "render_type": "minecraft:solid",
+      "textures": {
+        "0": "tinytrinkets:block/brain_jar"
+      },
+		"elements": [
 		{
-			"from": [4, 0, 4],
+			"name": "lid",
+			"from": [4, 10, 4],
 			"to": [12, 12, 12],
 			"rotation": {"angle": 0, "axis": "y", "origin": [4, 0, 4]},
 			"faces": {
-				"north": {"uv": [8, 4, 16, 16], "texture": "#0"},
-				"east": {"uv": [8, 4, 16, 16], "texture": "#0"},
-				"south": {"uv": [8, 4, 16, 16], "texture": "#0"},
-				"west": {"uv": [8, 4, 16, 16], "texture": "#0"},
+				"north": {"uv": [8, 4, 16, 6], "texture": "#0"},
+				"east": {"uv": [8, 4, 16, 6], "texture": "#0"},
+				"south": {"uv": [8, 4, 16, 6], "texture": "#0"},
+				"west": {"uv": [8, 4, 16, 6], "texture": "#0"},
 				"up": {"uv": [0, 0, 8, 8], "texture": "#0"},
+				"down": {"uv": [0, 0, 8, 8], "texture": "#0"}
+			}
+		}
+		]
+	},
+		    "brain": {
+      "render_type": "minecraft:solid",
+      "textures": {
+        "1": "tinytrinkets:block/brain_jar_inside"
+      },
+		"elements": [
+		{
+			"name": "brain",
+			"from": [5.5, 4, 5.5],
+			"to": [10.5, 9, 10.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6.5, 4, 6.5]},
+			"faces": {
+				"north": {"uv": [8, 0, 13, 5], "texture": "#1"},
+				"east": {"uv": [8, 0, 13, 5], "texture": "#1"},
+				"south": {"uv": [8, 0, 13, 5], "texture": "#1"},
+				"west": {"uv": [8, 0, 13, 5], "texture": "#1"},
+				"up": {"uv": [8, 0, 13, 5], "texture": "#1"},
+				"down": {"uv": [8, 0, 13, 5], "texture": "#1"}
+			}
+		}
+		]
+	},
+		    "jar": {
+      "render_type": "minecraft:translucent",
+      "textures": {
+        "0": "tinytrinkets:block/brain_jar"
+      },
+		"elements": [
+		{
+			"name": "jar",
+			"from": [4, 0, 4],
+			"to": [12, 10, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [4, 0, 4]},
+			"faces": {
+				"north": {"uv": [8, 6, 16, 16], "texture": "#0"},
+				"east": {"uv": [8, 6, 16, 16], "texture": "#0"},
+				"south": {"uv": [8, 6, 16, 16], "texture": "#0"},
+				"west": {"uv": [8, 6, 16, 16], "texture": "#0"},
 				"down": {"uv": [0, 8, 8, 16], "texture": "#0"}
 			}
 		}
-	]
+		]
+	},
+		    "brain_stem": {
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "1": "tinytrinkets:block/brain_jar_inside"
+      },
+		"elements": [
+		{
+			"name": "brainstem_1",
+			"from": [7.1, 1, 8],
+			"to": [8.9, 4, 8],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 7, 8], "rescale": true},
+			"faces": {
+				"north": {"uv": [14, 0, 16, 3], "texture": "#1"},
+				"south": {"uv": [14, 0, 16, 3], "texture": "#1"}
+			}
+		},
+		{
+			"name": "brainstem_2",
+			"from": [8, 1, 7.1],
+			"to": [8, 4, 8.9],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 7, 8], "rescale": true},
+			"faces": {
+				"east": {"uv": [14, 0, 16, 3], "texture": "#1"},
+				"west": {"uv": [14, 0, 16, 3], "texture": "#1"}
+			}
+		}
+		]
+	},
+			    "jar_inside": {
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "1": "tinytrinkets:block/brain_jar_inside"
+      },
+		"elements": [
+		{
+			"name": "inside_north",
+			"from": [4, 0, 12],
+			"to": [12, 10, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 10]},
+			"faces": {
+				"north": {"uv": [8, 6, 16, 16], "texture": "#1"}
+			}
+		},
+		{
+			"name": "inside_up",
+			"from": [4, 0.05, 4],
+			"to": [12, 0.05, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 7]},
+			"faces": {
+				"up": {"uv": [0, 8, 8, 16], "texture": "#1"}
+			}
+		},
+		{
+			"name": "inside_east",
+			"from": [4, 0, 4],
+			"to": [4, 10, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 10]},
+			"faces": {
+				"east": {"uv": [8, 6, 16, 16], "texture": "#1"}
+			}
+		},
+		{
+			"name": "inside_west",
+			"from": [12, 0, 4],
+			"to": [12, 10, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 10]},
+			"faces": {
+				"west": {"uv": [8, 6, 16, 16], "texture": "#1"}
+			}
+		},
+		{
+			"name": "inside_south",
+			"from": [4, 0, 4],
+			"to": [12, 10, 4],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 2]},
+			"faces": {
+				"south": {"uv": [8, 6, 16, 16], "texture": "#1"}
+			}
+		}
+		]
+	}
+	}
 }
