@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 36719604,
+    "separation": 2,
+    "spacing": 10
+  },
+  "structures": [
+    {
+      "structure": "tinytrinkets:lonely_house",
+      "weight": 1
+    }
+  ]
+}

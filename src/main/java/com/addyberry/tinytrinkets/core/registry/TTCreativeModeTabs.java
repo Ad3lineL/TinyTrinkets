@@ -25,10 +25,10 @@ public class TTCreativeModeTabs {
         }
     }
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TINY_TRINKETS = CREATIVE_MODE_TABS.register("tiny_trinkets", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.tinytrinkets"))
             .withTabsBefore(CreativeModeTabs.COMBAT)
-            .icon(() -> TTBlocks.AMETHYST_GEODE.asItem().getDefaultInstance())
+            .icon(() -> TTBlocks.BRAIN_IN_A_JAR.asItem().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(TTBlocks.AMETHYST_GEODE.get());
                 output.accept(TTBlocks.SUNDIAL.get());
