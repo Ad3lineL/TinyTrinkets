@@ -1,6 +1,7 @@
 package com.addyberry.tinytrinkets.core.registry;
 
 import com.addyberry.tinytrinkets.TinyTrinkets;
+import com.addyberry.tinytrinkets.client.renderer.StrawHatRenderer;
 import com.addyberry.tinytrinkets.common.item.StrawHatItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ArmorItem;
@@ -8,6 +9,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.Unbreakable;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -32,5 +35,10 @@ public class TTItems {
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
+    }
+
+    @SubscribeEvent
+    public static void registerClientItemExtensions(RegisterClientExtensionsEvent event) {
+        event.registerItem(new StrawHatRenderer(), STRAW_HAT);
     }
 }

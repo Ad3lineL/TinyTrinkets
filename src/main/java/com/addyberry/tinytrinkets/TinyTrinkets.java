@@ -52,6 +52,7 @@ public class TinyTrinkets {
         TTBlocks.register(modEventBus);
         TTItems.register(modEventBus);
         TTBlockEntities.register(modEventBus);
+        TTEntities.register(modEventBus);
         TTCreativeModeTabs.register(modEventBus);
     }
 

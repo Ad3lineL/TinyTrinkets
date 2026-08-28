@@ -1,6 +1,7 @@
 package com.addyberry.tinytrinkets.common.item;
 
 import com.addyberry.tinytrinkets.TinyTrinkets;
+import com.addyberry.tinytrinkets.client.renderer.StrawHatRenderer;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -18,7 +19,7 @@ public class StrawHatItem extends ArmorItem {
 
     @Override
     public @Nullable ResourceLocation getArmorTexture(@NotNull ItemStack stack, @NotNull Entity entity, @NotNull EquipmentSlot slot, ArmorMaterial.@NotNull Layer layer, boolean innerModel) {
-        return TinyTrinkets.location("textures/armor/straw_hat.png");
+        return slot == EquipmentSlot.HEAD ? StrawHatRenderer.TEXTURE_LOCATION : null;
     }
 
 }
