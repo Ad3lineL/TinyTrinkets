@@ -35,8 +35,7 @@ public class TTArmorMaterials {
         return register(name, () -> new ArmorMaterial(
                 Util.make(new EnumMap<>(ArmorItem.Type.class), map -> map.put(armorType, armorValue.get())), enchantmentValue, soundEvent, repairIngredient,
                 List.of(
-                        new ArmorMaterial.Layer(TinyTrinkets.location(armorLayer)),
-                        new ArmorMaterial.Layer(TinyTrinkets.location(armorLayer), "_overlay", false)
+                        new ArmorMaterial.Layer(TinyTrinkets.location(armorLayer))
                 ), toughness.get(), knockbackResistance.get()
         ));
     }

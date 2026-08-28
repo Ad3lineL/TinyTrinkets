@@ -8,8 +8,6 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.ZombifiedPiglin;
-import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.common.util.Lazy;
@@ -40,11 +38,10 @@ public class StrawHatRenderer implements IClientItemExtensions {
 
     public static class Model extends HumanoidModel<LivingEntity> {
         public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(TinyTrinkets.location( "straw_hat"), "main");
-        private final ModelPart hat;
-
         public Model(ModelPart root) {
             super(root);
-            this.hat = head.getChild("hat");
+            this.setAllVisible(false);
+            this.hat.visible = true;
         }
 
         public static LayerDefinition createMesh() {
@@ -56,9 +53,9 @@ public class StrawHatRenderer implements IClientItemExtensions {
                     "hat",
                     CubeListBuilder.create()
                             .texOffs(0, 0)
-                            .addBox(-12.0F, -10.0F, 4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.5F))
+                            .addBox(-4.0F, -10.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.5F))
                             .texOffs(-16, 16)
-                            .addBox(-16.0F, -6.0F, 0.0F, 16.0F, 0.0F, 16.0F, new CubeDeformation(0.0F)), PartPose.offset(8.0F, 24.0F, -8.0F));
+                            .addBox(-8.0F, -6.0F, -8.0F, 16.0F, 0.0F, 16.0F, new CubeDeformation(0.0F)), PartPose.ZERO);
 
             return LayerDefinition.create(meshdefinition, 64, 64);
         }
