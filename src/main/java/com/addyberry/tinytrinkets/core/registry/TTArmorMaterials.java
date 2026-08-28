@@ -19,11 +19,10 @@ import java.util.function.Supplier;
 public class TTArmorMaterials {
     public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, TinyTrinkets.MODID);
 
-    /*
     public static final Holder<ArmorMaterial> STRAW_HAT = register(
             "straw_hat",
             ArmorItem.Type.HELMET,
-            () -> 0,
+            () -> 2,
             0,
             SoundEvents.ARMOR_EQUIP_LEATHER,
             () -> Ingredient.EMPTY,
@@ -31,7 +30,6 @@ public class TTArmorMaterials {
             () -> 0F,
             () -> 0F
     );
-     */
 
     public static Holder<ArmorMaterial> register(String name, ArmorItem.Type armorType, Supplier<Integer> armorValue, int enchantmentValue, Holder<SoundEvent> soundEvent, Supplier<Ingredient> repairIngredient, String armorLayer, Supplier<Float> toughness, Supplier<Float> knockbackResistance) {
         return register(name, () -> new ArmorMaterial(
