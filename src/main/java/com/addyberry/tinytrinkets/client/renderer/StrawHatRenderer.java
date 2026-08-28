@@ -3,14 +3,13 @@ package com.addyberry.tinytrinkets.client.renderer;
 import com.addyberry.tinytrinkets.TinyTrinkets;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.*;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.ZombifiedPiglin;
+import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.common.util.Lazy;
@@ -45,14 +44,14 @@ public class StrawHatRenderer implements IClientItemExtensions {
 
         public Model(ModelPart root) {
             super(root);
-            this.hat = root.getChild("hat");
+            this.hat = head.getChild("hat");
         }
 
         public static LayerDefinition createMesh() {
-            MeshDefinition meshdefinition = new MeshDefinition();
+            MeshDefinition meshdefinition = HumanoidModel.createMesh(LayerDefinitions.OUTER_ARMOR_DEFORMATION, 0.0F);
             PartDefinition root = meshdefinition.getRoot();
 
-            PartDefinition hat = root
+            PartDefinition head = root
                     .addOrReplaceChild(
                     "hat",
                     CubeListBuilder.create()
@@ -62,6 +61,11 @@ public class StrawHatRenderer implements IClientItemExtensions {
                             .addBox(-16.0F, -6.0F, 0.0F, 16.0F, 0.0F, 16.0F, new CubeDeformation(0.0F)), PartPose.offset(8.0F, 24.0F, -8.0F));
 
             return LayerDefinition.create(meshdefinition, 64, 64);
+        }
+
+        @Override
+        public void setupAnim(LivingEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+            super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
         }
     }
 }

@@ -18,7 +18,7 @@ public class StrawHatItem extends ArmorItem {
     }
 
     @Override
-    public @Nullable ResourceLocation getArmorTexture(@NotNull ItemStack stack, @NotNull Entity entity, @NotNull EquipmentSlot slot, ArmorMaterial.@NotNull Layer layer, boolean innerModel) {
+    public @Nullable ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
         return slot == EquipmentSlot.HEAD ? StrawHatRenderer.TEXTURE_LOCATION : null;
     }
 
