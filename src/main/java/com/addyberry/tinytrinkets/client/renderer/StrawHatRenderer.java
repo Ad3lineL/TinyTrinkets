@@ -40,22 +40,21 @@ public class StrawHatRenderer implements IClientItemExtensions {
         public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(TinyTrinkets.location( "straw_hat"), "main");
         public Model(ModelPart root) {
             super(root);
-            this.setAllVisible(false);
-            this.hat.visible = true;
+
         }
 
         public static LayerDefinition createMesh() {
             MeshDefinition meshdefinition = HumanoidModel.createMesh(LayerDefinitions.OUTER_ARMOR_DEFORMATION, 0.0F);
             PartDefinition root = meshdefinition.getRoot();
-
+            root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO);
             PartDefinition head = root
                     .addOrReplaceChild(
                     "hat",
                     CubeListBuilder.create()
                             .texOffs(0, 0)
-                            .addBox(-4.0F, -10.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.5F))
+                            .addBox(-4.0F, -9.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.5F))
                             .texOffs(-16, 16)
-                            .addBox(-8.0F, -6.0F, -8.0F, 16.0F, 0.0F, 16.0F, new CubeDeformation(0.0F)), PartPose.ZERO);
+                            .addBox(-8.0F, -5.0F, -8.0F, 16.0F, 0.0F, 16.0F, new CubeDeformation(0.0F)), PartPose.ZERO);
 
             return LayerDefinition.create(meshdefinition, 64, 64);
         }

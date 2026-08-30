@@ -19,11 +19,14 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class UnusualCherryBlock extends Block {
-    public static final IntegerProperty AGE = BlockStateProperties.AGE_2;
+    public static final IntegerProperty AGE = BlockStateProperties.AGE_5;
     protected static final VoxelShape[] SHAPE_BY_AGE = new VoxelShape[]{
             Block.box(7.0D, 0.0D, 7.0D, 9.0D, 2.0D, 9.0D),
-            Block.box(5.0D, 0.0D, 5.0D, 11.0D, 3.0D, 11.0D),
-            Block.box(3.0D, 0.0D, 3.0D, 13.0D, 5.0D, 13.0D)
+            Block.box(6.0D, 0.0D, 6.0D, 10.0D, 4.0D, 10.0D),
+            Block.box(4.0D, 0.0D, 4.0D, 12.0D, 6.0D, 12.0D),
+            Block.box(2.0D, 0.0D, 2.0D, 14.0D, 7.0D, 14.0D),
+            Block.box(1.0D, 0.0D, 1.0D, 15.0D, 8.0D, 15.0D),
+            Block.box(1.0D, 0.0D, 1.0D, 15.0D, 8.0D, 15.0D)
     };
 
     public UnusualCherryBlock(Properties properties) {
@@ -46,8 +49,8 @@ public class UnusualCherryBlock extends Block {
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         int i = state.getValue(AGE);
-        if (random.nextInt(3*i + 1) == 0) {
-            if (i < 2) {
+        if (random.nextInt(Math.clamp(i, 0, 2) + 1) == 0) {
+            if (i < 5) {
                 BlockState blockstate = state.setValue(AGE, i + 1);
                 level.setBlock(pos, blockstate, 2);
                 level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(blockstate));

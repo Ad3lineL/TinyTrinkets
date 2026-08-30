@@ -1,8 +1,9 @@
 {
 	"format_version": "1.21.11",
-	"credit": "Made with Blockbench",
+	"render_type": "minecraft:cutout",
 	"textures": {
-		"particle": "tinytrinkets:block/unusual_cake_side",
+		"1": "tinytrinkets:block/unusual_cake_pool",
+		"particle": "tinytrinkets:block/unusual_cake_growth_top_large",
 		"side": "tinytrinkets:block/unusual_cake_side"
 	},
 	"elements": [
@@ -17,6 +18,34 @@
 				"west": {"uv": [7, 6, 9, 8], "texture": "#side"},
 				"up": {"uv": [7, 4, 9, 6], "texture": "#side"},
 				"down": {"uv": [7, 4, 9, 6], "texture": "#side"}
+			}
+		},
+		{
+			"from": [6.2, 1, 8],
+			"to": [9.8, 3, 8],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 9, 8], "rescale": true},
+			"faces": {
+				"north": {"uv": [6, 2, 10, 4], "texture": "#side"},
+				"south": {"uv": [6, 2, 10, 4], "texture": "#side"}
+			}
+		},
+		{
+			"from": [6.2, 1, 8],
+			"to": [9.8, 3, 8],
+			"shade": false,
+			"rotation": {"angle": -45, "axis": "y", "origin": [8, 9, 8], "rescale": true},
+			"faces": {
+				"north": {"uv": [6, 2, 10, 4], "texture": "#side"},
+				"south": {"uv": [6, 2, 10, 4], "texture": "#side"}
+			}
+		},
+		{
+			"from": [0, 0.1, 0],
+			"to": [16, 0.1, 16],
+			"faces": {
+				"up": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#1"},
+				"down": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#1"}
 			}
 		}
 	]

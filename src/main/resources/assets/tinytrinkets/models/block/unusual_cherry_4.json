@@ -1,0 +1,25 @@
+{
+	"format_version": "1.21.11",
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"1": "tinytrinkets:block/unusual_cake_growth_3",
+		"2": "tinytrinkets:block/unusual_cake_growth_bottom_large",
+		"particle": "tinytrinkets:block/unusual_cake_growth_top_large",
+		"side": "tinytrinkets:block/unusual_cake_growth_top_large"
+	},
+	"elements": [
+		{
+			"from": [1, 0, 1],
+			"to": [15, 8, 15],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 0, 7]},
+			"faces": {
+				"north": {"uv": [1, 8, 15, 16], "texture": "#1"},
+				"east": {"uv": [1, 8, 15, 16], "texture": "#1"},
+				"south": {"uv": [1, 8, 15, 16], "texture": "#1"},
+				"west": {"uv": [1, 8, 15, 16], "texture": "#1"},
+				"up": {"uv": [1, 1, 15, 15], "texture": "#side"},
+				"down": {"uv": [1, 1, 15, 15], "texture": "#2"}
+			}
+		}
+	]
+}

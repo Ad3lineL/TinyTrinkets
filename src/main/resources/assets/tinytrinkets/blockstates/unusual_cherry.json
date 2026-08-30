@@ -8,6 +8,15 @@
     },
     "age=2": {
       "model": "tinytrinkets:block/unusual_cherry_2"
+    },
+    "age=3": {
+      "model": "tinytrinkets:block/unusual_cherry_3"
+    },
+    "age=4": {
+      "model": "tinytrinkets:block/unusual_cherry_4"
+    },
+    "age=5": {
+      "model": "tinytrinkets:block/unusual_cherry_5"
     }
   }
 }
