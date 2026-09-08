@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class StrawHatItem extends ArmorItem {
+public class  StrawHatItem extends ArmorItem {
     public StrawHatItem(Holder<ArmorMaterial> material, Type type, Properties properties) {
         super(material, type, properties);
     }

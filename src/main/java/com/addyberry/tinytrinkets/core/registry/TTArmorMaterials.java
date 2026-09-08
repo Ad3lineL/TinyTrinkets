@@ -22,7 +22,7 @@ public class TTArmorMaterials {
     public static final Holder<ArmorMaterial> STRAW_HAT = register(
             "straw_hat",
             ArmorItem.Type.HELMET,
-            () -> 0,
+            () -> 1,
             0,
             SoundEvents.ARMOR_EQUIP_LEATHER,
             () -> Ingredient.EMPTY,
