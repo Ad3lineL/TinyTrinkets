@@ -1,5 +1,6 @@
 package com.addyberry.tinytrinkets.common.entity.projectile;
 
+import com.addyberry.tinytrinkets.core.registry.TTDamageTypes;
 import com.addyberry.tinytrinkets.core.registry.TTEntities;
 import com.addyberry.tinytrinkets.core.registry.TTItems;
 import com.addyberry.tinytrinkets.core.registry.TTSounds;
@@ -55,7 +56,8 @@ public class ThrownFossilizedEgg extends ThrowableItemProjectile {
 
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
-        result.getEntity().hurt(this.damageSources().thrown(this, this.getOwner()), 4.0F);
+        Level level = level();
+        result.getEntity().hurt(TTDamageTypes.getSimpleDamageSource(level, TTDamageTypes.ROCK_HIT), 4F);
     }
 
     @Override

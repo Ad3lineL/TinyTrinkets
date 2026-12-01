@@ -50,6 +50,10 @@ public class FossilizedEggItem extends BlockItem implements ProjectileItem {
         return InteractionResult.PASS;
     }
 
+    @Override
+    public DispenseConfig createDispenseConfig() {
+        return ProjectileItem.super.createDispenseConfig();
+    }
 
     @Override
     public Projectile asProjectile(Level level, Position pos, ItemStack stack, Direction direction) {

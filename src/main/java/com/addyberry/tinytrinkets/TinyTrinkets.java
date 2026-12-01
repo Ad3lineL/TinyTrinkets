@@ -2,6 +2,7 @@ package com.addyberry.tinytrinkets;
 
 import com.addyberry.tinytrinkets.core.registry.*;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.DispenserBlock;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -55,10 +56,10 @@ public class TinyTrinkets {
         TTEntities.register(modEventBus);
         TTCreativeModeTabs.register(modEventBus);
         TTSounds.register(modEventBus);
-
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+        DispenserBlock.registerProjectileBehavior(TTItems.FOSSILIZED_EGG.get());
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call

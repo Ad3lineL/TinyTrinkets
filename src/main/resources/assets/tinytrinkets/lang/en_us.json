@@ -8,5 +8,8 @@
   "block.tinytrinkets.fossilized_egg": "Fossilized Egg",
   "item.tinytrinkets.fossilized_egg": "Fossilized Egg",
   "item.tinytrinkets.straw_hat": "Straw Hat",
-  "tinytrinkets.subtitle.entity.fossilized_egg.throw" : "Fossilized Egg Flies"
+  "tinytrinkets.subtitle.entity.fossilized_egg.throw" : "Fossilized Egg Flies",
+  "death.attack.tinytrinkets.rock_hit" : "%1$s had their world rocked",
+  "death.attack.tinytrinkets.rock_hit.player" : "%1$s had their world rocked by %2$s"
+
 }
