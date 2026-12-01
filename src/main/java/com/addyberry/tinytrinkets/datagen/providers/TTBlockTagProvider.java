@@ -30,6 +30,7 @@ public class TTBlockTagProvider extends BlockTagsProvider {
         for (DeferredHolder<Block, ? extends Block> block : TTBlocks.BLOCKS.getEntries()) {
             String name = block.getRegisteredName().toLowerCase();
             if (name.contains("dial") ||
+                name.contains("fossilized") ||
                 name.contains("geode")) {
                 pickaxeMinable.add(block.get());
             }

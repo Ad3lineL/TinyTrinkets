@@ -35,6 +35,7 @@ public class TTCreativeModeTabs {
                 output.accept(TTBlocks.UNUSUAL_CAKE.get());
                 output.accept(TTBlocks.UNUSUAL_CHERRY.get());
                 output.accept(TTBlocks.BRAIN_IN_A_JAR.get());
+                output.accept(TTItems.FOSSILIZED_EGG.get());
                 output.accept(TTItems.STRAW_HAT.get());
 
             }).build());

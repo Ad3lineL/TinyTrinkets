@@ -54,6 +54,8 @@ public class TinyTrinkets {
         TTBlockEntities.register(modEventBus);
         TTEntities.register(modEventBus);
         TTCreativeModeTabs.register(modEventBus);
+        TTSounds.register(modEventBus);
+
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

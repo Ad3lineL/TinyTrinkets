@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tinytrinkets:item/fossilized_egg"
+  }
+}

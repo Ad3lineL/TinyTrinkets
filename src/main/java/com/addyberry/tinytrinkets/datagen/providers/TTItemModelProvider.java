@@ -16,6 +16,7 @@ public class TTItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
 
+        this.basicItem(TTItems.FOSSILIZED_EGG);
         this.basicItem(TTItems.STRAW_HAT);
 
     }

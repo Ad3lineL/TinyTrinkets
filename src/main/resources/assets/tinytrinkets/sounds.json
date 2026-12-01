@@ -1,0 +1,16 @@
+{
+  "entity.fossilized_egg.throw": {
+    "sounds": [
+      "random/bow"
+    ],
+    "subtitle": "tinytrinkets.subtitle.entity.fossilized_egg.throw"
+  },
+  "entity.fossilized_egg.hit": {
+    "sounds": [
+      "dig/stone1",
+      "dig/stone2",
+      "dig/stone3",
+      "dig/stone4"
+    ]
+  }
+}

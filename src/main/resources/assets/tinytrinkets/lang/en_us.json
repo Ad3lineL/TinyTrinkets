@@ -5,6 +5,8 @@
   "block.tinytrinkets.unusual_cake": "Unusual Cake",
   "block.tinytrinkets.unusual_cherry": "Raw Cherry",
   "block.tinytrinkets.brain_in_a_jar": "Brain in a Jar",
-  "item.tinytrinkets.straw_hat": "Straw Hat"
-
+  "block.tinytrinkets.fossilized_egg": "Fossilized Egg",
+  "item.tinytrinkets.fossilized_egg": "Fossilized Egg",
+  "item.tinytrinkets.straw_hat": "Straw Hat",
+  "tinytrinkets.subtitle.entity.fossilized_egg.throw" : "Fossilized Egg Flies"
 }
