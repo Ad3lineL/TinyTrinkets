@@ -17,6 +17,7 @@ public class TTItemModelProvider extends ItemModelProvider {
     protected void registerModels() {
 
         this.basicItem(TTItems.FOSSILIZED_EGG);
+        this.basicItem(TTItems.CURSED_CHALICE);
         this.basicItem(TTItems.STRAW_HAT);
 
     }

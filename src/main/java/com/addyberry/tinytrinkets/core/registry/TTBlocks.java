@@ -24,7 +24,8 @@ public class TTBlocks {
     public static final DeferredBlock<Block> UNUSUAL_CHERRY = registerBlock("unusual_cherry", () -> new UnusualCherryBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE)));
     public static final DeferredBlock<Block> BRAIN_IN_A_JAR = registerBlock("brain_in_a_jar", () -> new BrainBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)));
     public static final DeferredBlock<Block> FOSSILIZED_EGG = registerBlockNoItem("fossilized_egg", () -> new FossilizedEggBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).noOcclusion()));
-
+    public static final DeferredBlock<Block> CURSED_CHALICE = registerBlockNoItem("cursed_chalice", () -> new CursedChaliceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).noOcclusion().lightLevel(state -> 3)));
+    public static final DeferredBlock<Block> DEPLETER = registerBlock("depleter", () -> new DepleterBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER)));
 
     public static <T extends Block> DeferredBlock<T> registerBlock(String name, final Supplier<T> supplier) {
         DeferredBlock<T> block = BLOCKS.register(name, supplier);

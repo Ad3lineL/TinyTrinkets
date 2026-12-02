@@ -17,12 +17,14 @@ public class TTCreativeModeTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, TinyTrinkets.MODID);
     @SubscribeEvent
     public static void addCreative(BuildCreativeModeTabContentsEvent event) {
+        /*
         if(event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(TTBlocks.AMETHYST_GEODE);
         } else if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
             event.accept(TTBlocks.SUNDIAL);
             event.accept(TTBlocks.BRAIN_IN_A_JAR);
         }
+        */
     }
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TINY_TRINKETS = CREATIVE_MODE_TABS.register("tiny_trinkets", () -> CreativeModeTab.builder()
@@ -37,7 +39,8 @@ public class TTCreativeModeTabs {
                 output.accept(TTBlocks.BRAIN_IN_A_JAR.get());
                 output.accept(TTItems.FOSSILIZED_EGG.get());
                 output.accept(TTItems.STRAW_HAT.get());
-
+                output.accept(TTItems.CURSED_CHALICE.get());
+                output.accept(TTBlocks.DEPLETER.get());
             }).build());
 
     public static void register(IEventBus eventBus) {

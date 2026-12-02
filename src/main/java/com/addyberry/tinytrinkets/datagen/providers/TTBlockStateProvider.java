@@ -25,7 +25,8 @@ public class TTBlockStateProvider extends BlockStateProvider {
         this.flatBlockItem(UNUSUAL_CHERRY.get());
         this.flatBlockItem(BRAIN_IN_A_JAR.get());
         this.simpleBlock(FOSSILIZED_EGG.get(), this.models().getExistingFile(this.modLoc(ModelProvider.BLOCK_FOLDER + "/fossilized_egg")));
-
+        this.simpleBlock(CURSED_CHALICE.get(), this.models().getExistingFile(this.modLoc(ModelProvider.BLOCK_FOLDER + "/cursed_chalice")));
+        this.flatBlockItem(DEPLETER.get());
     }
 
     public void flatBlockItem(Block block) {

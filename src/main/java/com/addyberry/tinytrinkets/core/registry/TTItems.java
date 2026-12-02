@@ -2,6 +2,7 @@ package com.addyberry.tinytrinkets.core.registry;
 
 import com.addyberry.tinytrinkets.TinyTrinkets;
 import com.addyberry.tinytrinkets.client.renderer.StrawHatRenderer;
+import com.addyberry.tinytrinkets.common.item.CursedChaliceItem;
 import com.addyberry.tinytrinkets.common.item.FossilizedEggItem;
 import com.addyberry.tinytrinkets.common.item.StrawHatItem;
 import net.minecraft.core.component.DataComponents;
@@ -26,6 +27,8 @@ public class TTItems {
 
 
     public static final DeferredItem<Item> FOSSILIZED_EGG = registerItem("fossilized_egg", () ->  new FossilizedEggItem(TTBlocks.FOSSILIZED_EGG.get(), new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> CURSED_CHALICE = registerItem("cursed_chalice", () ->  new CursedChaliceItem(TTBlocks.CURSED_CHALICE.get(), new Item.Properties().stacksTo(1)));
+
 
     public static final DeferredItem<Item> STRAW_HAT = registerItem("straw_hat",
             () -> new StrawHatItem(TTArmorMaterials.STRAW_HAT, ArmorItem.Type.HELMET, new Item.Properties()

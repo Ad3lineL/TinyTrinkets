@@ -6,8 +6,12 @@
   "block.tinytrinkets.unusual_cherry": "Raw Cherry",
   "block.tinytrinkets.brain_in_a_jar": "Brain in a Jar",
   "block.tinytrinkets.fossilized_egg": "Fossilized Egg",
+  "block.tinytrinkets.cursed_chalice": "Cursed Chalice",
+  "block.tinytrinkets.depleter": "Redstone Depleter",
   "item.tinytrinkets.fossilized_egg": "Fossilized Egg",
+  "item.tinytrinkets.cursed_chalice": "Cursed Chalice",
   "item.tinytrinkets.straw_hat": "Straw Hat",
+  "entity.tinytrinkets.fossilized_egg": "Fossilized Egg",
   "tinytrinkets.subtitle.entity.fossilized_egg.throw" : "Fossilized Egg Flies",
   "death.attack.tinytrinkets.rock_hit" : "%1$s had their world rocked",
   "death.attack.tinytrinkets.rock_hit.player" : "%1$s had their world rocked by %2$s"

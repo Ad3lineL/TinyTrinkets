@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,powered=false,inverted=false": {
+      "model": "tinytrinkets:block/depleter",
+      "y": 270
+    },
+    "facing=east,powered=true,inverted=false": {
+      "model": "tinytrinkets:block/depleter_on",
+      "y": 270
+    },
+    "facing=north,powered=false,inverted=false": {
+      "model": "tinytrinkets:block/depleter",
+      "y": 180
+    },
+    "facing=north,powered=true,inverted=false": {
+      "model": "tinytrinkets:block/depleter_on",
+      "y": 180
+    },
+    "facing=south,powered=false,inverted=false": {
+      "model": "tinytrinkets:block/depleter"
+    },
+    "facing=south,powered=true,inverted=false": {
+      "model": "tinytrinkets:block/depleter_on"
+    },
+    "facing=west,powered=false,inverted=false": {
+      "model": "tinytrinkets:block/depleter",
+      "y": 90
+    },
+    "facing=west,powered=true,inverted=false": {
+      "model": "tinytrinkets:block/depleter_on",
+      "y": 90
+    },
+     "facing=east,powered=false,inverted=true": {
+      "model": "tinytrinkets:block/depleter_invert",
+      "y": 270
+    },
+    "facing=east,powered=true,inverted=true": {
+      "model": "tinytrinkets:block/depleter_on_invert",
+      "y": 270
+    },
+    "facing=north,powered=false,inverted=true": {
+      "model": "tinytrinkets:block/depleter_invert",
+      "y": 180
+    },
+    "facing=north,powered=true,inverted=true": {
+      "model": "tinytrinkets:block/depleter_on_invert",
+      "y": 180
+    },
+    "facing=south,powered=false,inverted=true": {
+      "model": "tinytrinkets:block/depleter_invert"
+    },
+    "facing=south,powered=true,inverted=true": {
+      "model": "tinytrinkets:block/depleter_on_invert"
+    },
+    "facing=west,powered=false,inverted=true": {
+      "model": "tinytrinkets:block/depleter_invert",
+      "y": 90
+    },
+    "facing=west,powered=true,inverted=true": {
+      "model": "tinytrinkets:block/depleter_on_invert",
+      "y": 90
+    }
+  }
+}
